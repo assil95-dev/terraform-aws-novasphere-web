@@ -16,7 +16,7 @@ resource "aws_security_group" "alb" {
 
 resource "aws_security_group" "web" {
   name_prefix = "${local.name}-web-"
-  description = "Instances ${local.name} : trafic uniquement depuis l'ALB"
+  description = "Instances ${local.name} : trafic uniquement depuis lALB"
   vpc_id      = var.vpc_id
   tags        = merge(local.tags, { Name = "${local.name}-web" })
 
@@ -46,7 +46,7 @@ resource "aws_vpc_security_group_egress_rule" "alb_to_web" {
 resource "aws_vpc_security_group_ingress_rule" "web_from_alb" {
   security_group_id = aws_security_group.web.id
   # seulement le sg de l'alb, rien sur le 22
-  description                  = "HTTP depuis l'ALB uniquement"
+  description                  = "HTTP depuis lALB uniquement"
   referenced_security_group_id = aws_security_group.alb.id
   ip_protocol                  = "tcp"
   from_port                    = 80
@@ -55,7 +55,7 @@ resource "aws_vpc_security_group_ingress_rule" "web_from_alb" {
 
 resource "aws_vpc_security_group_egress_rule" "web_https" {
   security_group_id = aws_security_group.web.id
-  description       = "HTTPS sortant (SSM, dnf)"
+  description       = "HTTPS sortant (SSM dnf)"
   cidr_ipv4         = "0.0.0.0/0"
   ip_protocol       = "tcp"
   from_port         = 443
@@ -64,7 +64,7 @@ resource "aws_vpc_security_group_egress_rule" "web_https" {
 
 resource "aws_vpc_security_group_egress_rule" "web_http" {
   security_group_id = aws_security_group.web.id
-  description       = "HTTP sortant (dépôts dnf)"
+  description       = "HTTP sortant (depots dnf)"
   cidr_ipv4         = "0.0.0.0/0"
   ip_protocol       = "tcp"
   from_port         = 80

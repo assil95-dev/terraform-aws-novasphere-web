@@ -33,10 +33,11 @@ cat > /var/www/html/index.html <<HTML
 <body>
   <h1>${project}</h1>
   <p>Environnement : <strong>${environment}</strong></p>
+  <p>Version : v1.1.0</p>
   <p>Instance : $IID</p>
   <p>secret chargé : $STATUS</p>
 </body>
 </html>
 HTML
 
-systemctl enable --now httpd
+systemctl enable --now httpd-

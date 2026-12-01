@@ -40,4 +40,4 @@ cat > /var/www/html/index.html <<HTML
 </html>
 HTML
 
-systemctl enable --now httpd-
+systemctl enable --now httpd
